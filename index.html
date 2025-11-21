@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CarFinder AI | Exclusive Edition</title>
+    <meta name="description" content="A experiência definitiva em consultoria automotiva.">
+    <meta name="theme-color" content="#000000">
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Audio Assets (Synthesized in JS, but placeholders here for structure) -->
+
+    <!-- Landing Page -->
+    <section id="landing-page" class="landing-page">
+        <div class="video-bg-overlay"></div>
+        <div class="landing-content">
+            <div class="brand-hero">
+                <h1 class="glitch-text" data-text="CarFinder AI">CarFinder AI</h1>
+                <span class="edition-badge">EXCLUSIVE EDITION</span>
+            </div>
+            <p class="hero-subtitle">Sua jornada automotiva, redefinida pela inteligência artificial.</p>
+
+            <button id="start-experience-btn" class="magnetic-btn primary-glow-btn">
+                <span class="btn-text">INICIAR EXPERIÊNCIA</span>
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="feature-showcase">
+                <div class="feature-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <span>Gemini 1.5 Pro</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Car Match</span>
+                </div>
+                <div class="feature-item">
+                    <i class="fa-solid fa-warehouse"></i>
+                    <span>Virtual Garage</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main App (Hidden initially) -->
+    <div id="app-wrapper" class="app-wrapper hidden">
+        <!-- Toast Notification Container -->
+        <div id="toast-container"></div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-area">
+                    <i class="fa-solid fa-bolt logo-icon"></i>
+                    <h2>CarFinder <span class="pro-badge">X</span></h2>
+                </div>
+                <button id="close-sidebar-mobile" class="icon-btn mobile-only"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="sidebar-nav">
+                <button class="nav-btn active" data-view="chat-view"><i class="fa-regular fa-comments"></i>
+                    Chat</button>
+                <button class="nav-btn" data-view="garage-view"><i class="fa-solid fa-warehouse"></i> Garagem</button>
+                <button class="nav-btn" data-view="match-view"><i class="fa-solid fa-fire"></i> Car Match</button>
+                <button class="nav-btn" data-view="settings-view"><i class="fa-solid fa-sliders"></i> Ajustes</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-card">
+                    <div class="avatar-ring">
+                        <div class="user-avatar" id="user-avatar-display">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                    </div>
+                    <div class="user-info">
+                        <span id="username-display">Motorista</span>
+                        <small class="level-badge">Nível: Enthusiast</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-bar">
+                <button id="toggle-sidebar" class="icon-btn"><i class="fa-solid fa-bars"></i></button>
+                <div class="current-context">
+                    <span id="context-title">Cockpit</span>
+                    <div class="live-indicator"><span class="pulse"></span> SYSTEM ONLINE</div>
+                </div>
+                <div class="top-actions">
+                    <button id="voice-mode-btn" class="icon-btn" title="Modo Voz"><i
+                            class="fa-solid fa-microphone-lines"></i></button>
+                </div>
+            </header>
+
+            <!-- Views -->
+
+            <!-- 1. Chat View -->
+            <div id="chat-view" class="view-container active">
+                <div class="messages-container" id="messages-container">
+                    <div class="welcome-screen" id="welcome-screen">
+                        <div class="hologram-effect">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <h2>Bem-vindo ao Cockpit</h2>
+                        <p>Selecione um modo ou comece a digitar.</p>
+                        <div class="quick-actions-grid">
+                            <button onclick="setInput('Quero um carro esportivo até 200k')">🏎️ Esportivos</button>
+                            <button onclick="setInput('SUVs seguros para família')">🛡️ SUVs Familiares</button>
+                            <button onclick="setInput('Carros elétricos custo-benefício')">⚡ Elétricos</button>
+                            <button onclick="setInput('Primeiro carro para recém habilitado')">🎓 Primeiro
+                                Carro</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-deck">
+                    <div class="image-preview-area" id="image-preview-area"></div>
+                    <div class="input-controls">
+                        <button id="attach-btn" class="deck-btn"><i class="fa-solid fa-paperclip"></i></button>
+                        <input type="file" id="image-input" accept="image/*" hidden>
+                        <textarea id="user-input" placeholder="Comando de voz ou texto..." rows="1"></textarea>
+                        <button id="mic-btn" class="deck-btn"><i class="fa-solid fa-microphone"></i></button>
+                        <button id="send-btn" class="deck-btn primary"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Garage View -->
+            <div id="garage-view" class="view-container">
+                <div class="garage-header">
+                    <h2><i class="fa-solid fa-warehouse"></i> Garagem Virtual</h2>
+                    <p>Seus veículos salvos e analisados.</p>
+                </div>
+                <div class="garage-grid" id="garage-grid">
+                    <!-- Cars injected by JS -->
+                    <div class="empty-state">
+                        <i class="fa-solid fa-car-tunnel"></i>
+                        <p>Sua garagem está vazia. Salve carros no chat!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Match View (Tinder Style) -->
+            <div id="match-view" class="view-container">
+                <div class="match-container">
+                    <div class="match-card-stack" id="match-stack">
+                        <!-- Cards injected by JS -->
+                        <div class="match-placeholder">
+                            <i class="fa-solid fa-spinner fa-spin"></i>
+                            <p>Carregando veículos...</p>
+                        </div>
+                    </div>
+                    <div class="match-controls">
+                        <button id="match-dislike" class="control-btn dislike"><i
+                                class="fa-solid fa-xmark"></i></button>
+                        <button id="match-info" class="control-btn info"><i class="fa-solid fa-info"></i></button>
+                        <button id="match-like" class="control-btn like"><i class="fa-solid fa-heart"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Settings View -->
+            <div id="settings-view" class="view-container">
+                <div class="settings-panel">
+                    <h2>Configurações do Sistema</h2>
+
+                    <div class="setting-card">
+                        <label>Chave de Acesso (API Key)</label>
+                        <div class="input-group">
+                            <input type="password" id="api-key-input" placeholder="Cole sua Gemini API Key">
+                            <button id="save-key-btn"><i class="fa-solid fa-floppy-disk"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <label>Personalidade da IA</label>
+                        <div class="persona-selector">
+                            <button class="persona-btn active" data-persona="specialist">
+                                <i class="fa-solid fa-user-tie"></i> Especialista
+                            </button>
+                            <button class="persona-btn" data-persona="salesman">
+                                <i class="fa-solid fa-handshake"></i> Vendedor
+                            </button>
+                            <button class="persona-btn" data-persona="economist">
+                                <i class="fa-solid fa-chart-line"></i> Economista
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="setting-card">
+                        <label>Preferências</label>
+                        <div class="toggle-list">
+                            <div class="toggle-item">
+                                <span>Efeitos Sonoros (SFX)</span>
+                                <label class="switch"><input type="checkbox" id="sound-toggle" checked><span
+                                        class="slider"></span></label>
+                            </div>
+                            <div class="toggle-item">
+                                <span>Animações de Alta Performance</span>
+                                <label class="switch"><input type="checkbox" id="anim-toggle" checked><span
+                                        class="slider"></span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="reset-app-btn" class="danger-zone-btn">Resetar Sistema</button>
+                </div>
+            </div>
+
+            <!-- 5. Showroom View (3D) -->
+            <div id="showroom-view" class="view-container">
+                <div id="showroom-canvas-container"></div>
+                <div class="showroom-hud">
+                    <div class="hud-panel left">
+                        <h3>Cyber-Concept X1</h3>
+                        <div class="stat-row"><span>VEL</span>
+                            <div class="bar">
+                                <div style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row"><span>ACC</span>
+                            <div class="bar">
+                                <div style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="stat-row"><span>HND</span>
+                            <div class="bar">
+                                <div style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hud-panel right">
+                        <h3>Customização</h3>
+                        <div class="color-picker">
+                            <button class="color-btn" style="background: #ff0055" data-color="0xff0055"></button>
+                            <button class="color-btn" style="background: #00f2ff" data-color="0x00f2ff"></button>
+                            <button class="color-btn" style="background: #bc13fe" data-color="0xbc13fe"></button>
+                            <button class="color-btn" style="background: #ffffff" data-color="0xffffff"></button>
+                            <button class="color-btn" style="background: #111111" data-color="0x111111"></button>
+                        </div>
+                        <button id="toggle-lights-btn" class="hud-action-btn"><i class="fa-solid fa-lightbulb"></i>
+                            Luzes</button>
+                        <button id="auto-rotate-btn" class="hud-action-btn active"><i class="fa-solid fa-sync"></i>
+                            Girar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Porsche Configurator View -->
+            <div id="configurator-view" class="view-container">
+                <!-- Model Selector Screen -->
+                <div id="model-selector-screen" class="config-screen active">
+                    <div class="selector-header">
+                        <h2>Selecione seu Modelo</h2>
+                        <p>A engenharia alemã encontra o design do futuro.</p>
+                    </div>
+                    <div class="models-grid">
+                        <div class="model-card" data-model="911">
+                            <div class="model-badge">Ícone</div>
+                            <img src="https://files.porsche.com/filestore/image/multimedia/none/992-carrera-modelimage-sideshot/model/61305720-d33d-11eb-80d9-005056bbdc38/porsche-model.png"
+                                alt="911 Carrera">
+                            <div class="model-info">
+                                <h3>911 Carrera</h3>
+                                <p>A partir de R$ 995.000</p>
+                            </div>
+                            <button class="select-model-btn">Configurar <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="model-card" data-model="taycan">
+                            <div class="model-badge">Elétrico</div>
+                            <img src="https://files.porsche.com/filestore/image/multimedia/none/j1-taycan-modelimage-sideshot/model/05353330-e39e-11ea-80ce-005056bbdc38/porsche-model.png"
+                                alt="Taycan">
+                            <div class="model-info">
+                                <h3>Taycan</h3>
+                                <p>A partir de R$ 660.000</p>
+                            </div>
+                            <button class="select-model-btn">Configurar <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                        <div class="model-card" data-model="718">
+                            <div class="model-badge">Sport</div>
+                            <img src="https://files.porsche.com/filestore/image/multimedia/none/982-718-c-modelimage-sideshot/model/06603380-d33d-11eb-80d9-005056bbdc38/porsche-model.png"
+                                alt="718 Cayman">
+                            <div class="model-info">
+                                <h3>718 Cayman</h3>
+                                <p>A partir de R$ 535.000</p>
+                            </div>
+                            <button class="select-model-btn">Configurar <i class="fa-solid fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Configurator UI -->
+                <div id="configurator-ui" class="config-screen">
+                    <div id="config-canvas-container"></div>
+
+                    <div class="config-header">
+                        <button id="back-to-models-btn"><i class="fa-solid fa-arrow-left"></i> Modelos</button>
+                        <h2 id="config-model-name">911 Carrera</h2>
+                        <div class="header-controls">
+                            <button id="toggle-bg-btn" class="icon-btn" title="Alternar Estúdio (Claro/Escuro)"><i
+                                    class="fa-solid fa-sun"></i></button>
+                            <div class="config-price" id="config-total-price">R$ 995.000</div>
+                        </div>
+                    </div>
+
+                    <div class="config-sidebar">
+                        <div class="config-tabs">
+                            <button class="config-tab active" data-tab="exterior">Exterior</button>
+                            <button class="config-tab" data-tab="wheels">Rodas</button>
+                            <button class="config-tab" data-tab="interior">Interior</button>
+                        </div>
+
+                        <div class="config-panel active" id="panel-exterior">
+                            <h3>Cores Exteriores</h3>
+                            <div class="color-grid" id="exterior-colors">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="config-panel" id="panel-wheels">
+                            <h3>Rodas</h3>
+                            <div class="option-list" id="wheels-options">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+
+                        <div class="config-panel" id="panel-interior">
+                            <h3>Cores do Interior</h3>
+                            <div class="color-grid" id="interior-colors">
+                                <!-- Injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-footer">
+                        <button id="finish-config-btn" class="primary-action-btn">Finalizar Configuração</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- Car Detail Modal -->
+    <div class="modal glass-modal" id="car-detail-modal">
+        <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+        <div class="modal-content-car">
+            <!-- Injected JS -->
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <link rel="stylesheet" href="configurator.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/RGBELoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <!-- GSAP for Animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="configurator.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
